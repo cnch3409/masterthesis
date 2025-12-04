@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學術寫作與文獻探討 Q&A 翻牌</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 設定字體為 Inter，並確保中文字體能正常顯示 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f0f4f8; /* 淺藍色背景 */
+        }
+
+        /* 翻牌容器的基本設定 */
+        .flip-card-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* 翻牌內容，用於控制實際的翻轉 */
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 1rem;
+        }
+
+        /* 翻轉狀態 */
+        .flip-card-container.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* 卡片正面與背面 */
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* 隱藏背面 */
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        /* 正面樣式 (問題) */
+        .flip-card-front {
+            background-color: #3b82f6; /* 藍色 */
+            color: white;
+            border: 4px solid #3b82f6;
+            transition: transform 0.6s, box-shadow 0.3s;
+        }
+        .flip-card-front:hover {
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.5), 0 8px 10px -6px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* 背面樣式 (答案) */
+        .flip-card-back {
+            background-color: #ffffff; /* 白色 */
+            color: #1f2937; /* 深灰色文字 */
+            transform: rotateY(180deg);
+            border: 4px solid #60a5fa; /* 淺藍色邊框 */
+            overflow-y: auto; /* 允許答案過長時滾動 */
+        }
+
+        /* 響應式卡片高度 */
+        .card-wrapper {
+            height: 300px; /* 桌面端高度 */
+        }
+        @media (min-width: 768px) {
+            .card-wrapper {
+                height: 450px; /* 調整桌面端高度以容納更多內容 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-800 mb-2">學術寫作與文獻 Q&A</h1>
+            <p class="text-lg text-gray-500">點擊卡片正面，查看詳細解答。</p>
+        </header>
+
+        <div id="card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="card-wrapper">
+                <div class="flip-card-container rounded-xl" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 class="text-3xl font-bold mb-4">Q1</h2>
+                            <p class="text-xl font-medium">我可以引用別人文章中引用的文獻嗎？</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 class="text-2xl font-bold text-blue-600 mb-3">A1：可以，但應盡量避免。</h2>
+                            <p class="text-base text-gray-700 leading-relaxed">學術寫作重視來源的可追溯性。若引用的是他者文章中的二手資訊，作者無法確定原文的語境與細節是否被正確呈現，因此較不建議作為常態做法。最好的方式是找到原始文獻並直接閱讀。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-wrapper">
+                <div class="flip-card-container rounded-xl" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 class="text-3xl font-bold mb-4">Q2</h2>
+                            <p class="text-xl font-medium">學術論文中為什麼較少引用專書？</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 class="text-2xl font-bold text-blue-600 mb-3">A2：因為期刊論文通常是最新、最能反映研究進展的證據來源。</h2>
+                            <p class="text-base text-gray-700 leading-relaxed">期刊論文經過同儕審查，呈現最新的方法與發現，因此在學術論文中被引用得較多。專書的角色較接近提供理論框架與概念脈絡，對研究的背景理解很重要，但不一定能代表最新的證據。</p>
+                            <p class="mt-3 text-sm text-gray-500">專書並非不重要，而是在學術論文的文獻回顧中，通常扮演「理論架構與觀點來源」的角色，而不是主要的研究證據。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-wrapper">
+                <div class="flip-card-container rounded-xl" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 class="text-3xl font-bold mb-4">Q3</h2>
+                            <p class="text-xl font-medium">文獻探討是否適合說明前人研究的發現？</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 class="text-2xl font-bold text-blue-600 mb-3">A3：適合，而且是必要的。</h2>
+                            <p class="text-base text-gray-700 leading-relaxed">文獻探討若只寫概念定義，會無法呈現研究問題的脈絡。整理前人研究的主要發現，有助於辨識學界的共識、矛盾與不足，也能更清楚定位本研究的貢獻。</p>
+                            <p class="mt-3 text-sm text-red-500 font-semibold">需要避免的是「逐篇摘要」。文獻探討應以主題整合為主，說明不同研究之間的關聯性與差異，而不是把每篇研究的細節逐條列出。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-wrapper">
+                <div class="flip-card-container rounded-xl" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 class="text-3xl font-bold mb-4">Q4</h2>
+                            <p class="text-xl font-medium">為什麼許多碩士論文的文獻探討只剩理論介紹，缺乏思辨？</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 class="text-2xl font-bold text-blue-600 mb-3">A4：多半因為文獻閱讀停留在描述層次，而沒有進到整合與比較。</h2>
+                            <p class="text-base text-gray-700 leading-relaxed">學習初期，學生往往以「單篇理解」為主，因此文獻探討容易變成百科式羅列。另一個常見原因是學生不敢下判斷，擔心自己的評論被認為主觀，所以不敢指出研究差異與矛盾。</p>
+                            <p class="mt-3 text-base text-gray-800 font-medium">文獻探討的思辨要點：</p>
+                            <ul class="list-disc list-inside ml-4 text-sm text-gray-700">
+                                <li>研究之間的異同</li>
+                                <li>方法或樣本如何影響結論</li>
+                                <li>哪些問題尚未被解答</li>
+                                <li>這些文獻如何引導本研究的問題設定</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="card-wrapper">
+                <div class="flip-card-container rounded-xl" onclick="this.classList.toggle('is-flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h2 class="text-3xl font-bold mb-4">Q5</h2>
+                            <p class="text-xl font-medium">碩士論文常見的問題是缺乏清楚的問題意識，這是否與學生對研究背景與文獻掌握不足有關？</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h2 class="text-2xl font-bold text-blue-600 mb-3">A5：有關，而且關聯性很高。</h2>
+                            <p class="text-base text-gray-700 leading-relaxed">學生的論文常缺乏清楚的問題意識，這往往不是能力不足，而是研究歷程停在「蒐集資訊」階段，尚未進入「找出問題」的階段。問題意識通常來自比較、對照、追問，而不是單純閱讀。</p>
+                            <p class="mt-3 text-base text-gray-800 font-medium">常見的狀況：</p>
+                            <ul class="list-disc list-inside ml-4 text-sm text-gray-700">
+                                <li>題目看起來像一般常識性疑問。</li>
+                                <li>研究動機寫得很空泛，沒有具體情境。</li>
+                                <li>文獻探討只剩理論介紹，沒有整合。</li>
+                                <li>研究問題無法精準，導致後續研究設計也模糊。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
